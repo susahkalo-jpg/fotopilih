@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - FotoPilih Photography</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .card-title i {
+            color: #667eea;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.2);
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-success {
+            background: #48bb78;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        /* Link List */
+        .link-list {
+            margin-top: 30px;
+        }
+
+        .link-item {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .link-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .link-title {
+            font-weight: 600;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .link-url {
+            color: #667eea;
+            word-break: break-all;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn {
+            color: #e53e3e;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #fed7d7;
+        }
+
+        /* Client Link */
+        .client-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .client-url {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+            display: block;
+        }
+
+        .alert-danger {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-camera"></i> Admin Panel</h1>
+            <p>Kelola Foto Google Drive untuk Klien</p>
+        </header>
+
+        <!-- Alert Messages -->
+        <div id="alert" class="alert"></div>
+
+        <!-- Form Setting WA Admin -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-whatsapp"></i>
+                <h2>Setting Nomor WhatsApp Admin</h2>
+            </div>
+            <div class="form-group">
+                <label for="waNumber">Nomor WhatsApp Admin (dengan kode negara, tanpa +)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="waNumber" placeholder="Contoh: 6281234567890" value="6281234567890">
+                    <button onclick="saveWANumber()" class="btn">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                </div>
+                <p style="color: #718096; margin-top: 5px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Nomor ini akan digunakan untuk menerima pilihan foto dari klien
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Tambah Link Google Drive -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-cloud"></i>
+                <h2>Tambah Link Google Drive</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="photoTitle">Judul Album/Foto</label>
+                <input type="text" id="photoTitle" placeholder="Contoh: Wedding Andi & Sarah">
+            </div>
+            
+            <div class="form-group">
+                <label for="googleDriveLink">Link Google Drive</label>
+                <textarea id="googleDriveLink" rows="3" placeholder="https://drive.google.com/file/d/... atau https://drive.google.com/folderview?id=..."></textarea>
+                <p style="color: #718096; margin-top: 5px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Bisa link file atau folder Google Drive
+                </p>
+            </div>
+            
+            <div class="form-group">
+                <label for="photoDesc">Deskripsi (Opsional)</label>
+                <input type="text" id="photoDesc" placeholder="Contoh: Foto prewedding outdoor">
+            </div>
+            
+            <button onclick="addPhotoLink()" class="btn">
+                <i class="fas fa-plus-circle"></i> Tambah Link Foto
+            </button>
+        </div>
+
+        <!-- Daftar Link Google Drive -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-list"></i>
+                <h2>Daftar Link Foto</h2>
+            </div>
+            
+            <div id="linkList" class="link-list">
+                <!-- Links will be displayed here -->
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="clearAllLinks()" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Hapus Semua
+                </button>
+                <button onclick="addSampleLinks()" class="btn btn-success">
+                    <i class="fas fa-camera"></i> Tambah Sample
+                </button>
+            </div>
+        </div>
+
+        <!-- Link untuk Klien -->
+        <div class="client-link">
+            <i class="fas fa-share-alt" style="font-size: 2rem; margin-bottom: 15px;"></i>
+            <h3 style="margin-bottom: 15px;">Bagikan Link Ini ke Klien</h3>
+            <div id="clientUrl" class="client-url">
+                Loading...
+            </div>
+            <button onclick="copyClientLink()" class="copy-btn">
+                <i class="fas fa-copy"></i> Salin Link
+            </button>
+            <p style="margin-top: 15px; opacity: 0.9;">
+                <i class="fas fa-info-circle"></i> Klien dapat memilih maksimal 200 foto
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let photoLinks = [];
+        let adminWA = "6281234567890";
+
+        // Initialize data from localStorage
+        function initData() {
+            // Load photo links
+            const savedLinks = localStorage.getItem('photoLinks');
+            if (savedLinks) {
+                photoLinks = JSON.parse(savedLinks);
+            } else {
+                // Default sample data
+                photoLinks = [
+                    {
+                        id: Date.now() + 1,
+                        title: "Wedding Andi & Sarah",
+                        link: "https://drive.google.com/drive/folders/1x8XK5zQnY2vK3yH9K9V9V9V9V9V9V9V9V",
+                        desc: "Foto pernikahan - 250 foto",
+                        date: new Date().toLocaleDateString('id-ID')
+                    },
+                    {
+                        id: Date.now() + 2,
+                        title: "Pre-wedding Rendi & Dina",
+                        link: "https://drive.google.com/file/d/1y7YJ6kQnX1vL2yH8K8U8U8U8U8U8U8U8U",
+                        desc: "Sesi foto outdoor",
+                        date: new Date().toLocaleDateString('id-ID')
+                    }
+                ];
+                localStorage.setItem('photoLinks', JSON.stringify(photoLinks));
+            }
+
+            // Load admin WA number
+            const savedWA = localStorage.getItem('adminWA');
+            if (savedWA) {
+                adminWA = savedWA;
+                document.getElementById('waNumber').value = adminWA;
+            }
+        }
+
+        // Save WA Number
+        function saveWANumber() {
+            const waInput = document.getElementById('waNumber').value.trim();
+            if (waInput) {
+                adminWA = waInput;
+                localStorage.setItem('adminWA', adminWA);
+                showAlert('Nomor WhatsApp admin berhasil disimpan!', 'success');
+                updateClientLink();
+            } else {
+                showAlert('Masukkan nomor WhatsApp!', 'danger');
+            }
+        }
+
+        // Add new photo link
+        function addPhotoLink() {
+            const title = document.getElementById('photoTitle').value.trim();
+            const link = document.getElementById('googleDriveLink').value.trim();
+            const desc = document.getElementById('photoDesc').value.trim();
+
+            if (!title || !link) {
+                showAlert('Judul dan Link Google Drive harus diisi!', 'danger');
+                return;
+            }
+
+            // Validate Google Drive link
+            if (!link.includes('drive.google.com')) {
+                showAlert('Harap masukkan link Google Drive yang valid!', 'danger');
+                return;
+            }
+
+            const newLink = {
+                id: Date.now(),
+                title: title,
+                link: link,
+                desc: desc || 'Tidak ada deskripsi',
+                date: new Date().toLocaleDateString('id-ID')
+            };
+
+            photoLinks.push(newLink);
+            localStorage.setItem('photoLinks', JSON.stringify(photoLinks));
+            
+            // Clear form
+            document.getElementById('photoTitle').value = '';
+            document.getElementById('googleDriveLink').value = '';
+            document.getElementById('photoDesc').value = '';
+            
+            displayLinks();
+            updateClientLink();
+            showAlert('Link foto berhasil ditambahkan!', 'success');
+        }
+
+        // Display all links
+        function displayLinks() {
+            const linkList = document.getElementById('linkList');
+            
+            if (photoLinks.length === 0) {
+                linkList.innerHTML = '<p style="text-align: center; color: #718096; padding: 40px;"><i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 15px;"></i><br>Belum ada link foto</p>';
+                return;
+            }
+
+            let html = '';
+            photoLinks.forEach((item, index) => {
+                html += `
+                    <div class="link-item">
+                        <div class="link-header">
+                            <div class="link-title">
+                                <i class="fas fa-image"></i>
+                                <span>${item.title}</span>
+                            </div>
+                            <span style="color: #718096; font-size: 0.9rem;">${item.date}</span>
+                        </div>
+                        <div class="link-url">
+                            <a href="${item.link}" target="_blank" style="color: #667eea; text-decoration: none;">
+                                ${item.link.substring(0, 50)}${item.link.length > 50 ? '...' : ''}
+                            </a>
+                        </div>
+                        <p style="color: #4a5568; margin-bottom: 10px;">
+                            <i class="fas fa-info-circle"></i> ${item.desc}
+                        </p>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <span onclick="deleteLink(${item.id})" class="delete-btn">
+                                <i class="fas fa-trash"></i> Hapus
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            linkList.innerHTML = html;
+        }
+
+        // Delete single link
+        function deleteLink(id) {
+            photoLinks = photoLinks.filter(item => item.id !== id);
+            localStorage.setItem('photoLinks', JSON.stringify(photoLinks));
+            displayLinks();
+            updateClientLink();
+            showAlert('Link berhasil dihapus!', 'success');
+        }
+
+        // Clear all links
+        function clearAllLinks() {
+            if (confirm('Yakin ingin menghapus semua link foto?')) {
+                photoLinks = [];
+                localStorage.setItem('photoLinks', JSON.stringify(photoLinks));
+                displayLinks();
+                updateClientLink();
+                showAlert('Semua link telah dihapus!', 'success');
+            }
+        }
+
+        // Add sample links
+        function addSampleLinks() {
+            const samples = [
+                {
+                    id: Date.now() + 1,
+                    title: "Wedding Andi & Sarah",
+                    link: "https://drive.google.com/drive/folders/1x8XK5zQnY2vK3yH9K9V9V9V9V9V9V9V9V",
+                    desc: "Foto pernikahan - 250 foto",
+                    date: new Date().toLocaleDateString('id-ID')
+                },
+                {
+                    id: Date.now() + 2,
+                    title: "Graduation UI 2024",
+                    link: "https://drive.google.com/file/d/1y7YJ6kQnX1vL2yH8K8U8U8U8U8U8U8U8U",
+                    desc: "Foto wisuda - 150 foto",
+                    date: new Date().toLocaleDateString('id-ID')
+                }
+            ];
+            
+            photoLinks = [...photoLinks, ...samples];
+            localStorage.setItem('photoLinks', JSON.stringify(photoLinks));
+            displayLinks();
+            updateClientLink();
+            showAlert('Sample links berhasil ditambahkan!', 'success');
+        }
+
+        // Generate client link
+        function updateClientLink() {
+            const clientUrlElement = document.getElementById('clientUrl');
+            const baseUrl = window.location.href.includes('index') 
+                ? window.location.href.replace('index.html', 'client.html') 
+                : window.location.href.replace(/\/[^\/]*$/, '/client.html');
+            
+            clientUrlElement.textContent = baseUrl;
+        }
+
+        // Copy client link
+        function copyClientLink() {
+            const clientUrl = document.getElementById('clientUrl').textContent;
+            navigator.clipboard.writeText(clientUrl).then(() => {
+                showAlert('Link klien berhasil disalin!', 'success');
+            }).catch(() => {
+                showAlert('Gagal menyalin link', 'danger');
+            });
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+                alert.className = 'alert';
+            }, 3000);
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initData();
+            displayLinks();
+            updateClientLink();
+        };
+    </script>
+</body>
+</html>

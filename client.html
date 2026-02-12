@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klien - Pilih Foto Photography</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Counter Card */
+        .counter-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .selected-count {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .selected-count h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .max-info {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .photo-card.selected {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .photo-thumbnail {
+            width: 100%;
+            height: 180px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .photo-thumbnail i {
+            font-size: 3rem;
+            color: #a0aec0;
+        }
+
+        .photo-info {
+            padding: 15px;
+        }
+
+        .photo-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .photo-desc {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #48bb78;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .selected .check-icon {
+            display: flex;
+        }
+
+        /* Selection List */
+        .selection-list {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .selection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .selection-items {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .selection-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .selection-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .item-title {
+            flex: 1;
+            margin-left: 15px;
+            color: #2d3748;
+        }
+
+        .remove-btn {
+            color: #e53e3e;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .remove-btn:hover {
+            background: #fed7d7;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37,211,102,0.2);
+        }
+
+        .btn-reset {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #c53030;
+        }
+
+        .btn-view {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #5a67d8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #cbd5e0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .counter-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-camera"></i> Pilih Foto Anda</h1>
+            <p style="opacity: 0.95; margin-top: 10px;">Klik pada foto untuk memilih, maksimal 200 foto</p>
+        </header>
+
+        <!-- Counter Card -->
+        <div class="counter-card">
+            <div class="selected-count">
+                <h3 id="selectedCount">0</h3>
+                <p>Foto Dipilih</p>
+            </div>
+            <div class="max-info">
+                <i class="fas fa-info-circle"></i> Maksimal 200 foto
+                <br>
+                <span style="font-size: 0.8rem;">Klik foto untuk memilih/ubah pilihan</span>
+            </div>
+        </div>
+
+        <!-- Photo Grid -->
+        <div id="photoGrid" class="photo-grid">
+            <!-- Photos will be displayed here -->
+        </div>
+
+        <!-- Selection List -->
+        <div class="selection-list" id="selectionList">
+            <div class="selection-header">
+                <h3><i class="fas fa-list-ul"></i> Foto yang Dipilih</h3>
+                <span id="selectedCountDetail">0/200 foto</span>
+            </div>
+            <div id="selectedItems" class="selection-items">
+                <!-- Selected items will be displayed here -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button onclick="sendToWhatsApp()" class="btn btn-wa">
+                <i class="fab fa-whatsapp"></i> Kirim Pilihan ke WhatsApp
+            </button>
+            <button onclick="resetSelection()" class="btn btn-reset">
+                <i class="fas fa-undo"></i> Reset Pilihan
+            </button>
+            <button onclick="viewAllPhotos()" class="btn btn-view">
+                <i class="fas fa-eye"></i> Lihat Semua Foto
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="driveModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-google-drive" style="font-size: 3rem; color: #667eea; margin-bottom: 20px;"></i>
+            <h3 style="margin-bottom: 15px;">Buka Google Drive</h3>
+            <p style="color: #718096; margin-bottom: 25px;">Anda akan diarahkan ke Google Drive untuk melihat foto. Setelah selesai, kembali ke halaman ini untuk memilih nomor foto.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <a id="driveLink" href="#" target="_blank" class="btn btn-view" style="text-decoration: none;">
+                    <i class="fas fa-external-link-alt"></i> Buka Drive
+                </a>
+                <button onclick="closeModal()" class="btn" style="background: #e2e8f0; color: #4a5568;">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        let photoLinks = [];
+        let adminWA = "6281234567890";
+        let selectedPhotos = [];
+
+        // Initialize from localStorage
+        function initData() {
+            // Load photo links from admin
+            const savedLinks = localStorage.getItem('photoLinks');
+            if (savedLinks) {
+                photoLinks = JSON.parse(savedLinks);
+            }
+            
+            // Load admin WA number
+            const savedWA = localStorage.getItem('adminWA');
+            if (savedWA) {
+                adminWA = savedWA;
+            }
+            
+            // Load selected photos from session
+            const savedSelection = sessionStorage.getItem('selectedPhotos');
+            if (savedSelection) {
+                selectedPhotos = JSON.parse(savedSelection);
+            }
+            
+            displayPhotos();
+            updateSelectionDisplay();
+        }
+
+        // Display photos
+        function displayPhotos() {
+            const photoGrid = document.getElementById('photoGrid');
+            
+            if (photoLinks.length === 0) {
+                photoGrid.innerHTML = `
+                    <div style="grid-column: 1/-1;">
+                        <div class="empty-state">
+                            <i class="fas fa-images"></i>
+                            <h3 style="margin-bottom: 10px;">Belum Ada Foto</h3>
+                            <p>Admin belum menambahkan link foto. Silahkan hubungi admin.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            photoLinks.forEach((item, index) => {
+                const isSelected = selectedPhotos.some(p => p.id === item.id);
+                html += `
+                    <div class="photo-card ${isSelected ? 'selected' : ''}" onclick="togglePhoto(${item.id}, '${item.title.replace(/'/g, "\\'")}')">
+                        <div class="photo-thumbnail">
+                            <i class="fas fa-google-drive"></i>
+                            <div class="check-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <div class="photo-info">
+                            <div class="photo-title">${item.title}</div>
+                            <div class="photo-desc">${item.desc}</div>
+                            <div style="color: #a0aec0; font-size: 0.8rem; margin-top: 5px;">
+                                <i class="fas fa-link"></i> Google Drive
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            photoGrid.innerHTML = html;
+        }
+
+        // Toggle photo selection
+        function togglePhoto(id, title) {
+            const photo = photoLinks.find(p => p.id === id);
+            
+            // Check if already selected
+            const index = selectedPhotos.findIndex(p => p.id === id);
+            
+            if (index === -1) {
+                // Add selection
+                if (selectedPhotos.length >= 200) {
+                    alert('Maaf, Anda hanya dapat memilih maksimal 200 foto!');
+                    return;
+                }
+                
+                const photoNumber = selectedPhotos.length + 1;
+                selectedPhotos.push({
+                    id: id,
+                    number: photoNumber,
+                    title: title,
+                    link: photo.link
+                });
+                
+                // Show Google Drive modal
+                openDriveModal(photo.link);
+            } else {
+                // Remove selection
+                selectedPhotos.splice(index, 1);
+                // Renumber remaining photos
+                selectedPhotos.forEach((p, i) => {
+                    p.number = i + 1;
+                });
+            }
+            
+            // Save to sessionStorage
+            sessionStorage.setItem('selectedPhotos', JSON.stringify(selectedPhotos));
+            
+            // Update display
+            displayPhotos();
+            updateSelectionDisplay();
+        }
+
+        // Open Drive Modal
+        function openDriveModal(link) {
+            const modal = document.getElementById('driveModal');
+            const driveLink = document.getElementById('driveLink');
+            driveLink.href = link;
+            modal.classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('driveModal').classList.remove('active');
+        }
+
+        // Update selection display
+        function updateSelectionDisplay() {
+            const selectedCount = document.getElementById('selectedCount');
+            const selectedCountDetail = document.getElementById('selectedCountDetail');
+            const selectedItems = document.getElementById('selectedItems');
+            
+            selectedCount.textContent = selectedPhotos.length;
+            selectedCountDetail.textContent = `${selectedPhotos.length}/200 foto`;
+            
+            if (selectedPhotos.length === 0) {
+                selectedItems.innerHTML = '<p style="text-align: center; color: #718096; padding: 20px;">Belum ada foto yang dipilih</p>';
+                return;
+            }
+            
+            let html = '';
+            selectedPhotos.forEach(photo => {
+                html += `
+                    <div class="selection-item">
+                        <div class="item-number">${photo.number}</div>
+                        <div class="item-title">${photo.title}</div>
+                        <div class="remove-btn" onclick="removePhoto(${photo.id})">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            selectedItems.innerHTML = html;
+        }
+
+        // Remove single photo
+        function removePhoto(id) {
+            const index = selectedPhotos.findIndex(p => p.id === id);
+            if (index !== -1) {
+                selectedPhotos.splice(index, 1);
+                // Renumber
+                selectedPhotos.forEach((p, i) => {
+                    p.number = i + 1;
+                });
+                
+                sessionStorage.setItem('selectedPhotos', JSON.stringify(selectedPhotos));
+                displayPhotos();
+                updateSelectionDisplay();
+            }
+        }
+
+        // Reset all selections
+        function resetSelection() {
+            if (confirm('Yakin ingin mereset semua pilihan foto?')) {
+                selectedPhotos = [];
+                sessionStorage.setItem('selectedPhotos', JSON.stringify(selectedPhotos));
+                displayPhotos();
+                updateSelectionDisplay();
+            }
+        }
+
+        // Send to WhatsApp
+        function sendToWhatsApp() {
+            if (selectedPhotos.length === 0) {
+                alert('Anda belum memilih foto!');
+                return;
+            }
+
+            if (!adminWA || adminWA === '') {
+                alert('Nomor WhatsApp admin belum disetting!');
+                return;
+            }
+
+            // Format message
+            let message = '*PILIHAN FOTO PHOTOGRAPHY*%0A%0A';
+            message += `Nama Klien: *${prompt('Masukkan nama Anda:', 'Klien') || 'Klien'}*%0A`;
+            message += `Jumlah Foto: *${selectedPhotos.length}* foto%0A`;
+            message += `Tanggal: *${new Date().toLocaleDateString('id-ID')}*%0A%0A`;
+            message += `*DAFTAR FOTO DIPILIH:*%0A`;
+            
+            selectedPhotos.forEach((photo, index) => {
+                message += `${index + 1}. ${photo.title}%0A`;
+                message += `   📁 Link: ${photo.link}%0A%0A`;
+            });
+            
+            message += `%0A_Dikirim via sistem pemilihan foto_`;
+
+            // Open WhatsApp
+            const waUrl = `https://wa.me/${adminWA}?text=${message}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // View all photos in Google Drive
+        function viewAllPhotos() {
+            if (photoLinks.length === 0) {
+                alert('Belum ada link foto dari admin!');
+                return;
+            }
+            
+            // Open first photo link as sample
+            openDriveModal(photoLinks[0].link);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('driveModal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        };
+
+        // Initialize on load
+        window.onload = initData;
+    </script>
+</body>
+</html>
